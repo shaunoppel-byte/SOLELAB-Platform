@@ -1,0 +1,32 @@
+name: SOLELAB baseline architecture QA
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate architecture policy, manifest and script syntax
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('GROUP_ARCHITECTURE_PRINCIPLES.md').read_text()
+          a=pathlib.Path('AGENTS.md').read_text()
+          assert 'Version 1.0' in p
+          assert all(f'GP-{n:02d}' in p for n in range(1,19))
+          assert 'GROUP_ARCHITECTURE_PRINCIPLES.md' in a
+          assert 'adult supervision' in a
+          assert json.loads(pathlib.Path('manifest.webmanifest').read_text())
+          print('PASS: policy, agent reference, supervision guard and manifest JSON')
+          PY
+          node --experimental-default-type=module --check worker.js
+          node --check sw.js
+          echo "Baseline syntax and policy checks only; not a full release or browser acceptance."
