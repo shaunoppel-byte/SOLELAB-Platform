@@ -20,9 +20,10 @@ jobs:
           import json, pathlib
           p=pathlib.Path('GROUP_ARCHITECTURE_PRINCIPLES.md').read_text()
           a=pathlib.Path('AGENTS.md').read_text()
-          assert 'Version 1.0' in p
-          assert all(f'GP-{n:02d}' in p for n in range(1,19))
+          assert 'Version 1.1' in p
+          assert all(f'GP-{n:02d}' in p for n in range(1,20))
           assert 'GROUP_ARCHITECTURE_PRINCIPLES.md' in a
+          assert 'Mandatory autonomous PR merge — GP-19' in a
           assert 'adult supervision' in a
           assert json.loads(pathlib.Path('manifest.webmanifest').read_text())
           print('PASS: policy, agent reference, supervision guard and manifest JSON')
