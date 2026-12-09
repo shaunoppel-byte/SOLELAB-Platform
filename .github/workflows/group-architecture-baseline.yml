@@ -30,4 +30,5 @@ jobs:
           PY
           node --experimental-default-type=module --check worker.js
           node --check sw.js
-          echo "Baseline syntax and policy checks only; not a full release or browser acceptance."
+          node --test tests/pwa-reliability.test.cjs
+          echo "Baseline syntax, policy and simulated PWA reliability checks; not full release or physical installed-App acceptance."
